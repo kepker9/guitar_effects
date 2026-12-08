@@ -5,7 +5,7 @@ Real-time guitar effects processor on the Terasic DE10-Standard
 effects -> WM8731 line-out.
 
 ENGN 1630 Digital System Design (Brown, Prof. Sherief Reda), final
-project (Assignment 11). Team: Nick and Misha Zinchuk.
+project (Assignment 11). Team: Nick Cavallo and Misha Zinchuk.
 Due Sat 2026-12-12, 12:00 pm on Canvas.
 
 > Scaffolding note: this README, `.gitignore`, `.gitattributes`, and the
