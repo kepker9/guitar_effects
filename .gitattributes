@@ -1,0 +1,23 @@
+# AI-GENERATED (Claude, 2026-12-07): normalize line endings so the
+# Mac and the Windows lab PC don't produce whole-file diffs.
+* text=auto
+
+*.sv    text eol=lf
+*.svh   text eol=lf
+*.v     text eol=lf
+*.sdc   text eol=lf
+*.qsf   text eol=lf
+*.qpf   text eol=lf
+*.qip   text eol=lf
+*.mif   text eol=lf
+*.hex   text eol=lf
+*.py    text eol=lf
+*.md    text eol=lf
+
+*.sof   binary
+*.pof   binary
+*.qar   binary
+*.wav   binary
+*.png   binary
+*.jpg   binary
+*.pdf   binary

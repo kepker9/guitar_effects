@@ -1,0 +1,73 @@
+# ============================================================
+# guitar_effects .gitignore
+# AI-GENERATED (Claude, 2026-12-07): repository scaffolding.
+# Rule of thumb: commit sources (.sv, .qpf, .qsf, .sdc, .mif,
+# .qip/.ip, scripts, docs); ignore anything Quartus, the
+# simulator, or Python regenerates.
+# ============================================================
+
+# ---------- Quartus Prime build output ----------
+db/
+incremental_db/
+output_files/
+qdb/
+tmp-clearbox/
+greybox_tmp/
+hc_output/
+.qsys_edit/
+# Quartus EDA netlist output (our testbenches live in tb/)
+simulation/
+*.qws
+*.bak
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.sld
+*.pin
+*.sof
+*.pof
+*.rbf
+*.qarlog
+# submission archive: build it, don't commit it
+*.qar
+*_assignment_defaults.qdf
+c5_pin_model_dump.txt
+PLLJ_PLLSPE_INFO.txt
+*.cdf~
+
+# ---------- ModelSim / Questa ----------
+work/
+transcript
+*.wlf
+*.vstf
+wlf*
+modelsim.ini
+*.mpf
+*.cr.mti
+
+# ---------- Icarus / Verilator / waveforms ----------
+a.out
+*.vvp
+obj_dir/
+*.vcd
+*.fst
+*.gtkw~
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---------- OS / editors ----------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
