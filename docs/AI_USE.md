@@ -6,3 +6,7 @@ AI-generated part must be marked in code comments and listed in the report.
 | Date | File / section | Tool | What was generated or advised | Reviewed / modified by |
 |---|---|---|---|---|
 | 2026-12-07 | `README.md`, `.gitignore`, `.gitattributes`, `docs/*.md` templates | Claude | Repository scaffolding | |
+| 2026-12-10 | `rtl/i2c_master.sv` (whole module) | Claude | Temporary working I2C master (quarter-period tick + FSM); team plans to replace with own design | |
+| 2026-12-10 | `rtl/codec_initializer.sv` (whole module, incl. register values) | Claude | Register-write sequencer + WM8731 settings table, with analog-bypass test mode | |
+| 2026-12-10 | `tb/tb_codec_init.sv` | Claude | Testbench with fake WM8731 on open-drain bus | |
+| 2026-12-10 | `docs/codec_registers.md` | Claude | Bit-by-bit register settings with reasons | |
