@@ -104,6 +104,6 @@ module guitar_effects (
     assign RESET         = ~sync_reg[1];
     assign ENABLE        = SW[9];
     assign analog_bypass = SW[8];
-    assign LEDR[9:0]     = {config_done, config_error, {4{1'b0}}, config_step};
+    assign LEDR[9:0]     = {config_done, config_error, pll_locked, {3{1'b0}}, config_step};
 
 endmodule 
