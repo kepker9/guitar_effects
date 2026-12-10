@@ -54,6 +54,7 @@ obj_dir/
 *.vcd
 *.fst
 *.gtkw~
+sim
 
 # ---------- Python ----------
 __pycache__/
