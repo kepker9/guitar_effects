@@ -10,3 +10,4 @@ AI-generated part must be marked in code comments and listed in the report.
 | 2026-12-10 | `rtl/codec_initializer.sv` (whole module, incl. register values) | Claude | Register-write sequencer + WM8731 settings table, with analog-bypass test mode | |
 | 2026-12-10 | `tb/tb_codec_init.sv` | Claude | Testbench with fake WM8731 on open-drain bus | |
 | 2026-12-10 | `docs/codec_registers.md` | Claude | Bit-by-bit register settings with reasons | |
+| 2026-12-10 | `rtl/test_tone.sv` | Claude | Debug 440 Hz square-wave generator for testing the output path | |

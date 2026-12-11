@@ -87,8 +87,11 @@ module guitar_effects (
 
     // PEDAL/EFFECTS LOGIC
 
-    assign tx_sample = rx_sample;
-    assign tx_valid  = rx_valid;
+    logic signed [15:0] tone_sample;
+    logic               tone_valid;
+    test_tone tone0 (.clk(CLOCK_50), .reset(RESET), .sample(tone_sample), .sample_valid(tone_valid));
+    assign tx_sample = SW[0] ? tone_sample : rx_sample;
+    assign tx_valid  = SW[0] ? tone_valid  : rx_valid;
 
     // RESET SYNC
     logic [1:0] sync_reg;
