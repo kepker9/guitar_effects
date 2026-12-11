@@ -72,3 +72,6 @@ desktop.ini
 .idea/
 *.swp
 *~
+sim_tx
+sim_old
+old_tx.sv
