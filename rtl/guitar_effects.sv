@@ -86,20 +86,35 @@ module guitar_effects (
     );
 
     // PEDAL/EFFECTS LOGIC
-	 logic signed [15:0] tone_sample;
-	 logic 					tone_valid;
-	 
+    localparam logic [2:0] FX_CLEAN = 3'd0;
+    localparam logic [2:0] FX_DIST  = 3'd1;
+
+    // AI-GENERATED (Claude, 2026-12-11): effect selector (priority if-chain + case)
+    logic [2:0] fx_select;
+    always_comb begin
+        if      (SW[0]) fx_select = FX_DIST;
+     // else if (SW[1]) fx_select = FX_NEXT;
+        else            fx_select = FX_CLEAN;
+    end
+	
+    // distortion
     logic signed [15:0] dist_sample;
     logic               dist_valid;
 
     distortion dist0 (
         .clk(CLOCK_50), .reset(RESET),
-        .enable(SW[1]), .gain(SW[4:2]),
+        .enable(1'b1), .gain(3'd3),
         .sample_in(rx_sample), .sample_valid(rx_valid),
         .sample_out(dist_sample), .out_valid(dist_valid)
     );
-    assign tx_sample = SW[0] ? tone_sample : dist_sample;
-    assign tx_valid  = SW[0] ? tone_valid  : dist_valid;
+
+    // effect selector
+    always_comb begin
+        case (fx_select)
+            FX_DIST: begin tx_sample = dist_sample; tx_valid = dist_valid; end
+            default: begin tx_sample = rx_sample;   tx_valid = rx_valid;   end
+        endcase
+    end
 
     // RESET SYNC
     logic [1:0] sync_reg;
