@@ -86,9 +86,12 @@ module guitar_effects (
     );
 
     // PEDAL/EFFECTS LOGIC
-
+	 logic signed [15:0] tone_sample;
+	 logic 					tone_valid;
+	 
     logic signed [15:0] dist_sample;
     logic               dist_valid;
+
     distortion dist0 (
         .clk(CLOCK_50), .reset(RESET),
         .enable(SW[1]), .gain(SW[4:2]),
