@@ -21,6 +21,8 @@ module i2s_transmitter(
 
     logic bclk_falling;
     assign bclk_falling = !bclk_sync && bclk_prev; //transmitter needs falling edges instead of rising
+	 logic bclk_rising;
+    assign bclk_rising = bclk_sync && !bclk_prev;
 
     always_ff @(posedge clk) begin
 		if (reset) begin
@@ -72,7 +74,27 @@ module i2s_transmitter(
 				pending_sample <= sample;
          end
 			
+			
 		if (bclk_falling) begin
+		    if (transmitting) begin
+				dac_data <= shift_register[15];
+				shift_register <= {shift_register[14:0], 1'b0};
+				
+				if (bit_counter == 4'd15) begin
+					transmitting <= 0;
+
+				end
+				else begin
+					bit_counter <= bit_counter + 1'b1;
+				end
+			 end
+			
+			 else begin
+				dac_data <= 0;
+			 end
+		end
+			
+		if (bclk_rising) begin
 			previous_lrck <= lrck_sync;
 			
 			if (lrck_sync != previous_lrck) begin
@@ -90,26 +112,8 @@ module i2s_transmitter(
 					shift_register <= frame_sample;
 				end
 				
-				dac_data <= 0;
 			end
 			
-			
-			else if (transmitting) begin
-				dac_data <= shift_register[15];
-				shift_register <= {shift_register[14:0], 1'b0};
-				
-				if (bit_counter == 4'd15) begin
-					transmitting <= 0;
-
-				end
-				else begin
-					bit_counter <= bit_counter + 1'b1;
-				end
-			end
-			
-			else begin
-				dac_data <= 0;
-			end
 		end
 	end
 	
