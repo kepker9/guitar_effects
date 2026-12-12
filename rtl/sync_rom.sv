@@ -12,7 +12,7 @@ module sync_rom #(
     input  logic [ADDR_WIDTH-1:0] addr,
     output logic [DATA_WIDTH-1:0] rdata
 );
-    logic [DATA_WIDTH-1:0] mem [2**ADDR_WIDTH-1:0]; // 2D memory array
+    logic [DATA_WIDTH-1:0] mem [0:2**ADDR_WIDTH-1]; // 2D memory array
 
     initial $readmemh(INIT_FILE, mem); // store ROM data
 

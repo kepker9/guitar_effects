@@ -49,17 +49,27 @@ module convolve #(
         rom_addr = k;
     end
 
-    // ---------------- MAC datapath ----------------
+    // MAC Datapath
     logic signed [ACC_WIDTH-1:0] acc;
-    logic                        mac_en;   // TODO: 1 the cycle AFTER each RUN cycle
-                                           //       (data arrives 1 cycle late)
+    logic                        mac_en;
 
-    // TODO: product of x_rd and h_rd (signed, 32 bits)
-    // TODO: saturation of (acc >>> 15) to 16 bits, for OUTPUT
+    // AI-GENERATED (Claude, 2026-12-11): product + output saturation
+    logic signed [31:0]          product;
+    logic signed [ACC_WIDTH-1:0] shifted;
+    logic signed [15:0]          saturation;
 
-    // ---------------- FSM + datapath registers ----------------
+    assign product = x_rd * h_rd;
+
+    always_comb begin
+        shifted = acc >>> 15;
+        if      (shifted >  ACC_WIDTH'(32767))  saturation = 16'sd32767;
+        else if (shifted < -ACC_WIDTH'(32768))  saturation = -16'sd32768;
+        else                                    saturation = shifted[15:0];
+    end
+
+    // FSM + datapath registers
     always_ff @(posedge clk) begin
-        if (reset || !enable) begin
+        if (rst || !enable) begin
             state      <= IDLE;
             wp         <= '0;
             k          <= '0;
@@ -70,35 +80,35 @@ module convolve #(
         end else begin
             out_valid <= 1'b0;             // default: one-cycle pulse
 
-            // TODO: mac_en pipeline register
-            // TODO: if (mac_en) acc <= acc + product;
+            mac_en <= (state == RUN);
+            if (mac_en) acc <= acc + product;
 
             case (state)
                 IDLE: begin
                     if (sample_valid) state <= WRITE;
                 end
 
-                WRITE: begin               // x[n] written to RAM at wp this cycle
+                WRITE: begin // x[n] written to RAM at wp this cycle
                     k     <= '0;
-                    acc   <= ACC_WIDTH'b0
+                    acc   <= '0;
                     state <= RUN;
                 end
 
-                RUN: begin                 // addresses for tap k issued this cycle
+                RUN: begin   // addresses for tap k issued this cycle
                     if (k == N - 1) state <= DRAIN;
                     else            k     <= k + 1'b1;
                 end
 
-                DRAIN: begin               // last product reaches acc
-                    // TODO: how many cycles? (1 if product is not registered)
+                DRAIN: begin // last product reaches acc
+                    // Wait 1 cycle
                     state <= OUTPUT;
                 end
 
                 OUTPUT: begin
-                    // TODO: sample_out <= saturated (acc >>> 15)
-                    out_valid <= 1'b1;
-                    wp        <= wp + 1'b1;
-                    state     <= IDLE;
+                    sample_out <= saturation;
+                    out_valid  <= 1'b1;
+                    wp         <= wp + 1'b1;
+                    state      <= IDLE;
                 end
 
                 default: state <= IDLE;

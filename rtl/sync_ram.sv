@@ -12,7 +12,7 @@ module sync_ram #(
     input  logic [DATA_WIDTH-1:0] wdata,
     output logic [DATA_WIDTH-1:0] rdata
 );
-    logic [DATA_WIDTH-1:0] mem [2**ADDR_WIDTH-1:0]; // 2D memory array
+    logic [DATA_WIDTH-1:0] mem [0:2**ADDR_WIDTH-1]; // 2D memory array
 
     always_ff @(posedge clk) begin
         if (write_en) mem[addr] <= wdata;
