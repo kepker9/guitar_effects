@@ -15,7 +15,7 @@ module bitcrusher (
 
     //reduce audio resolution to 6 bits
     always_comb begin
-        output_signal = {sample_in[15:10], 10'b0};
+		output_signal = {sample_in[15:8], 8'b0};
     end
 	 
 
