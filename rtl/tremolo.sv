@@ -49,7 +49,7 @@ module tremolo (
                 else begin
                     gain <= gain - 10'sd1;
 
-                    if (gain == 10'sd1) begin
+                    if (gain == 10'sd51) begin
                         increasing <= 1;
                     end
                 end

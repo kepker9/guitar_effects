@@ -88,12 +88,12 @@ module guitar_effects (
     // PEDAL/EFFECTS LOGIC
     localparam logic [2:0] FX_CLEAN = 3'd0;
     localparam logic [2:0] FX_DIST  = 3'd1;
-
-    // AI-GENERATED (Claude, 2026-12-11): effect selector (priority if-chain + case)
+    localparam logic [2:0] FX_TREM  = 3'd2;
+	 
     logic [2:0] fx_select;
     always_comb begin
         if      (SW[0]) fx_select = FX_DIST;
-     // else if (SW[1]) fx_select = FX_NEXT;
+        else if (SW[1]) fx_select = FX_TREM;
         else            fx_select = FX_CLEAN;
     end
 	
@@ -103,15 +103,27 @@ module guitar_effects (
 
     distortion dist0 (
         .clk(CLOCK_50), .reset(RESET),
-        .enable(1'b1), .gain(3'd3),
+        .enable(1'b1), .gain(3'd7),
         .sample_in(rx_sample), .sample_valid(rx_valid),
         .sample_out(dist_sample), .out_valid(dist_valid)
+    );
+	 
+	 // tremolo
+    logic signed [15:0] trem_sample;
+    logic               trem_valid;
+
+    tremolo trem0 (
+        .clk(CLOCK_50), .reset(RESET),
+        .enable(1'b1),
+        .sample_in(rx_sample), .sample_valid(rx_valid),
+        .sample_out(trem_sample), .out_valid(trem_valid)
     );
 
     // effect selector
     always_comb begin
         case (fx_select)
             FX_DIST: begin tx_sample = dist_sample; tx_valid = dist_valid; end
+				FX_TREM: begin tx_sample = trem_sample; tx_valid = trem_valid; end
             default: begin tx_sample = rx_sample;   tx_valid = rx_valid;   end
         endcase
     end
