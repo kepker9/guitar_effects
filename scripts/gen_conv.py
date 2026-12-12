@@ -4,7 +4,13 @@ gen_conv.py
 AI-GENERATED (Claude, 2026-12-11).
 
 Writes, into ../mif/ relative to this script (i.e. <repo>/mif/):
-  cab.hex            cabinet-style impulse response for the board (512 lines)
+  cab.hex            cabinet-style impulse response, sum|h| = 1 (never clips, ~-13.6 dB)
+  cab_0db.hex        same IR, louder: gain at 1 kHz = 0 dB  (same level as clean)
+  cab_6db.hex        +6 dB at 1 kHz
+  cab_9db.hex        +9 dB at 1 kHz  (near the limit: largest coefficient ~0.88)
+                     Louder versions can clip on loud input; the saturation stage
+                     catches it. Above ~+10 dB the coefficients themselves would
+                     exceed Q1.15 and be clamped, distorting the IR.
   conv_rand_h/x/y    test vectors, normal IR      (for tb/tb_convolve.sv)
   conv_hot_h/x/y     test vectors, IR 8x too loud (exercises saturation)
 
@@ -99,6 +105,16 @@ def main():
     im = sum(v * math.sin(2 * math.pi * 1000 * k / FS) for k, v in enumerate(h_q)) / 32768
     print(f"cab.hex: sum|h| = 1 after scaling, gain at 1 kHz = {math.hypot(re, im):.3f} "
           f"({20 * math.log10(math.hypot(re, im)):.1f} dB)")
+
+    # ---- louder variants, scaled to a target gain at 1 kHz ----
+    base_gain = math.hypot(re, im)
+    for db in (0, 6, 9):
+        target = 10 ** (db / 20)
+        scale = target / base_gain / sum_abs
+        peak = max(abs(v) for v in h) * scale * 32768
+        assert peak <= 32767, f"+{db} dB would clamp coefficients (peak {peak:.0f})"
+        write_hex(f"cab_{db}db.hex", to_q15(h, scale), pad_to=N)
+        print(f"cab_{db}db.hex: gain at 1 kHz = {target:.2f}, largest coefficient = {peak / 32768:.2f}")
 
     # ---- test vectors ----
     random.seed(1)
