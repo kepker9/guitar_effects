@@ -2,7 +2,6 @@ module distortion (
 	input logic clk,
 	input logic reset,
 	input logic enable,
-	input logic [2:0] gain,
 	
 	input logic signed [15:0] sample_in,
 	input logic sample_valid,
@@ -18,10 +17,10 @@ module distortion (
 	
 	
 	
-	
+	//amplifying the signal and then cutting it at the threshold
 	always_comb begin
 
-		amplified = sample_in <<< gain;
+		amplified = sample_in <<< 3'd7;
 		
 		if (amplified > threshold) begin
 			output_signal = threshold;
@@ -58,11 +57,6 @@ module distortion (
 			
 	end
 
-		
-	
-
-	
-	
 	
 endmodule
 
