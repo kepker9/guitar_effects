@@ -145,14 +145,24 @@ module guitar_effects (
 
 
     //delay
+    logic signed [15:0] delay_sample;
+    logic               delay_valid;
     delay delay0 (
         .clk(CLOCK_50),
         .reset(RESET),
         .enable(SW[3]),
         .sample_in(crush_sample),
         .sample_valid(crush_valid),
-        .sample_out(tx_sample),
-        .out_valid(tx_valid)
+        .sample_out(delay_sample),
+        .out_valid(delay_valid)
+    );
+
+    //cabinet simulator
+
+    cab_ir cab0 (
+        .clk(CLOCK_50), .reset(RESET), .enable(SW[4]),
+        .sample_in(delay_sample), .sample_valid(delay_valid),
+        .sample_out(tx_sample), .out_valid(tx_valid)
     );
 
 
@@ -171,7 +181,6 @@ module guitar_effects (
         .outclk_0(AUD_XCK),
         .locked(pll_locked)
     );
-
 
     // BOARD ASSIGNMENTS
     assign RESET = ~sync_reg[1];
