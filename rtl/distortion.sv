@@ -20,7 +20,7 @@ module distortion (
 	//amplifying the signal and then cutting it at the threshold
 	always_comb begin
 
-		amplified = sample_in <<< 3'd7;
+		amplified = sample_in <<< 3'd5;
 		
 		if (amplified > threshold) begin
 			output_signal = threshold;
