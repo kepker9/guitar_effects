@@ -103,7 +103,7 @@ module guitar_effects (
 
     distortion dist0 (
         .clk(CLOCK_50), .reset(RESET),
-        .enable(1'b1), .gain(3'd7),
+        .enable(1'b1),
         .sample_in(rx_sample), .sample_valid(rx_valid),
         .sample_out(dist_sample), .out_valid(dist_valid)
     );
