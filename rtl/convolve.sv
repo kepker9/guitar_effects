@@ -4,7 +4,7 @@
 module convolve #(
     parameter int N          = 512,
     parameter int ADDR_WIDTH = 9,                // buffer = 512 entries
-    parameter     COEF_FILE  = "../mif/cab.hex"
+    parameter string COEF_FILE  = "../mif/cab.hex"
 ) (
 	input  logic clk,
 	input  logic rst,
@@ -57,14 +57,18 @@ module convolve #(
     logic signed [31:0]          product;
     logic signed [ACC_WIDTH-1:0] shifted;
     logic signed [15:0]          saturation;
+	 
+	 localparam logic signed [ACC_WIDTH-1:0] SAT_MAX = 32767;
+    localparam logic signed [ACC_WIDTH-1:0] SAT_MIN = -32768;
+
 
     assign product = x_rd * h_rd;
 
     always_comb begin
         shifted = acc >>> 15;
-        if      (shifted >  ACC_WIDTH'(32767))  saturation = 16'sd32767;
-        else if (shifted < -ACC_WIDTH'(32768))  saturation = -16'sd32768;
-        else                                    saturation = shifted[15:0];
+        if      (shifted > SAT_MAX)  saturation = 16'sd32767;
+        else if (shifted < SAT_MIN)  saturation = -16'sd32768;
+        else                         saturation = shifted[15:0];
     end
 
     // FSM + datapath registers

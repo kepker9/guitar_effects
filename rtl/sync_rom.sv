@@ -6,7 +6,7 @@
 module sync_rom #(
     parameter int    DATA_WIDTH = 16, // audio is 16b
     parameter int    ADDR_WIDTH = 9,  // default for convolution
-    parameter string INIT_FILE  = "../mif/coeffs.hex"
+    parameter string INIT_FILE  = "../mif/cab_9db.hex"
 ) (
     input  logic                  clk,
     input  logic [ADDR_WIDTH-1:0] addr,
@@ -14,7 +14,7 @@ module sync_rom #(
 );
     logic [DATA_WIDTH-1:0] mem [0:2**ADDR_WIDTH-1]; // 2D memory array
 
-    initial $readmemh(INIT_FILE, mem); // store ROM data
+    initial $readmemh("../mif/cab_9db.hex", mem); // store ROM data
 
     always_ff @(posedge clk) begin
         rdata <= mem[addr];
